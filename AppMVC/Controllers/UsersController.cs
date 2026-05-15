@@ -9,22 +9,53 @@ namespace AppMVC.Controllers
     {
 
         ApplicationDbContext context = new ApplicationDbContext();
-        public ViewResult Index()
+        public IActionResult Index()
         {
             var product = context.User.ToList();
             return View("Index", product);
         }
 
-        public ViewResult Create()
+        public IActionResult Create()
         {
-            return View("Create");
+            return View("Create", new User());
         }
 
-        public ViewResult Store(User user )
+        public IActionResult Store(User user )
         {
-            context.User.Add(user);
+
+            if (ModelState.IsValid)
+            {
+                context.User.Add(user);
+                context.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            return View("Create",user);
+        }
+
+        public IActionResult Details(int id)
+        {
+            var user=context.User.Find(id);
+            return View("Details", user);
+        }
+
+        public IActionResult Delete(int id)
+        {
+            context.User.Remove(context.User.Find(id));
             context.SaveChanges();
-            return View("Create");
+            return RedirectToAction ("Index");
+        }
+
+        public IActionResult Edit(int id)
+        {
+            var user = context.User.Find(id);
+            return View("Edit",user);
+        }
+
+        public IActionResult Update(User user)
+        {
+            context.User.Update(user);
+            context.SaveChanges();
+            return RedirectToAction("Index");
         }
 
     }

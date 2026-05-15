@@ -1,6 +1,7 @@
 ﻿@model List<User>
 
-<h1>Index Page</h1>
+<h1>All Users</h1>
+<a class="btn btn-primary" href="/Users/Create">Create new user</a>
 
 @if (!Model.Any())
 {
@@ -12,10 +13,9 @@ else
     @foreach(var user in Model)
     {
         <h2>user name : @user.Name</h2>
-        <h2>user name : @user.Email</h2>
-        <h2>user name : @user.Age</h2>
-        <h2>user name : @user.Score</h2>
-
+        <a class="btn btn-danger" href="/Users/Delete/@user.Id">Delete user</a>
+        <a class="btn btn-secondary" href="/Users/Details/@user.Id">View user details</a>
+        <a class="btn btn-success" href="/Users/Edit/@user.Id">Update user</a>
     }
 }
 

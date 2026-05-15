@@ -1,19 +1,40 @@
-﻿@Model User
+﻿@model User
+
+<h1>Add User</h1>
 
 <form method="post" action="/users/store">
+
+    <div>
     <label>Name:</label>
-    <input type="text" name="Name" class="input"/>
+    <input type="text" name="Name" class="form-control" value="@Model.Name"/>
+    <span color="text-danger" asp-validation-for="Name"></span>
+    </div>
 
+
+    <div>
     <label>Age:</label>
-    <input type="number" name="Age" class="input" />
+        <input type="number" name="Age" class="form-control" value="@(Model.Age == 0 ? " " : Model.Age)" />
+        <span color="text-danger" asp-validation-for="Age"></span>
 
+    </div>
+
+
+    <div>
     <label>Email:</label>
-    <input type="email" name="Email" class="input" />
+        <input type="email" name="Email" class="form-control" value="@Model.Email" />
+        <span color="text-danger" asp-validation-for="Email"></span>
 
+    </div>
+
+
+    <div>
     <label>Score:</label>
-    <input type="range" name="Score" class="input" />
+        <input type="range" name="Score" class="form-control" value="@Model.Score"/>
+        <span color="text-danger" asp-validation-for="Score"></span>
 
-    <button type="submit" class="btn-danger"></button>
+   </div>
+
+    <button type="submit" class="btn-danger">Add user</button>
 
 </form>
 
